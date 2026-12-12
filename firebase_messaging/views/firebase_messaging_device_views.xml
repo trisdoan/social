@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="firebase_messaging_device_view_tree" model="ir.ui.view">
+        <field name="name">firebase.messaging.device.tree</field>
+        <field name="model">firebase.messaging.device</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false">
+                <field name="user_id" />
+                <field name="platform" />
+                <field name="last_seen" />
+                <field name="create_date" />
+                <field name="fid" optional="hide" />
+            </tree>
+        </field>
+    </record>
+    <record id="firebase_messaging_device_view_search" model="ir.ui.view">
+        <field name="name">firebase.messaging.device.search</field>
+        <field name="model">firebase.messaging.device</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="user_id" />
+                <field name="fid" />
+                <field name="platform" />
+                <filter
+                    name="platform_android"
+                    string="Android"
+                    domain="[('platform', '=', 'android')]"
+                />
+                <filter
+                    name="platform_ios"
+                    string="iOS"
+                    domain="[('platform', '=', 'ios')]"
+                />
+                <group expand="0" string="Group By">
+                    <filter
+                        name="group_user"
+                        string="User"
+                        context="{'group_by': 'user_id'}"
+                    />
+                    <filter
+                        name="group_platform"
+                        string="Platform"
+                        context="{'group_by': 'platform'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_firebase_messaging_device" model="ir.actions.act_window">
+        <field name="name">Mobile Devices</field>
+        <field name="res_model">firebase.messaging.device</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{'search_default_group_user': 1}</field>
+    </record>
+    <menuitem
+        id="menu_firebase_messaging_device"
+        name="Mobile Devices"
+        parent="base.menu_users"
+        action="action_firebase_messaging_device"
+        groups="base.group_system"
+        sequence="30"
+    />
+</odoo>
